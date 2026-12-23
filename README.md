@@ -12,12 +12,19 @@ ROS 2 Humble · Scout · Vizanti · Nav2 · OpenClaw
 
 ## 实车录屏
 
-点击预览进入原始 WebM 文件。GitHub 无法在线播放时可下载观看。两段均为 1920 × 1080，保留原始编码。[校验值](media/SHA256SUMS)
+以下 GIF 自动循环播放，覆盖完整录屏。需要查看文字细节时，可下载 1920 × 1080 原片。[原片校验值](media/SHA256SUMS)
 
-| 01 · 雷达导航与 OpenClaw 指令 | 03 · RTK 与雷达导航 |
-|---|---|
-| [![OpenClaw 与点云地图](media/01.jpg)](media/01-lidar-openclaw.webm) | [![Vizanti 卫星图与轨迹](media/03.jpg)](media/03-rtk-lidar.webm) |
-| [2026-03-27 15:22:53 · 7 分 04 秒](media/01-lidar-openclaw.webm) | [2026-06-05 11:11:41 · 1 分 31 秒](media/03-rtk-lidar.webm) |
+### 01 · 雷达导航与 OpenClaw 指令
+
+![OpenClaw 巡检指令与 Vizanti 点云地图](media/01-lidar-openclaw.gif)
+
+16 倍速 · 约 26 秒 · [下载原片（2026-03-27，7 分 04 秒）](media/01-lidar-openclaw.webm?raw=true)
+
+### 03 · RTK 与雷达导航
+
+![Vizanti 卫星图上的车辆运动与循迹](media/03-rtk-lidar.gif)
+
+4 倍速 · 约 23 秒 · [下载原片（2026-06-05，1 分 31 秒）](media/03-rtk-lidar.webm?raw=true)
 
 录像归类来自实车操作者。仓库保存整理时的源码，未锁定录制当天的提交和启动参数。02 暂无对应录屏。
 
