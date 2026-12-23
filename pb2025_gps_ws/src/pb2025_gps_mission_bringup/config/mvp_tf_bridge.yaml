@@ -1,0 +1,36 @@
+mvp_map_base_tf_bridge:
+  ros__parameters:
+    odom_topic: "/odometry/gps_map"
+    base_odom_topic: "/odom"
+    heading_topic: "/gps/heading_imu"
+    heading_output_topic: "/pb2025_gps/heading_map_imu"
+    heading_yaw_sign: -1.0
+    heading_yaw_correction_deg: -80.0
+    tf_mode: "map_odom"
+    map_frame: "map"
+    odom_frame: "odom"
+    base_frame: "base_footprint"
+    max_odom_age: 0.8
+    max_base_odom_age: 0.8
+    base_odom_fallback_identity: true
+    publish_odom_base_tf: true
+    max_heading_age: 0.8
+    publish_rate: 50.0
+    position_filter_alpha: 0.08
+    heading_filter_alpha: 0.20
+    map_odom_filter_alpha: 0.08
+    map_odom_filter_alpha_moving: 0.05
+    map_odom_moving_linear_threshold: 0.05
+    map_odom_moving_angular_threshold: 0.05
+    adaptive_map_odom_alpha: true
+    alpha_error_small: 0.03
+    alpha_error_medium: 0.08
+    alpha_error_large: 0.18
+    alpha_error_huge: 0.35
+    error_small_threshold: 0.15
+    error_medium_threshold: 0.5
+    error_large_threshold: 1.0
+    map_odom_debug_topic: "/pb2025_gps/map_odom_debug"
+    max_heading_step_deg: 25.0
+    max_heading_rate_deg_s: 240.0
+    hold_last_on_outlier: true

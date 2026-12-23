@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>pb2025_gnss_nav_adapter</name>
+  <version>0.1.0</version>
+  <description>External GNSS + IMU + Nav2 adapter package for pb2025_sentry_nav without modifying upstream source code.</description>
+
+  <maintainer email="tom@example.com">tom</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>launch</depend>
+  <depend>launch_ros</depend>
+  <depend>lifecycle_msgs</depend>
+  <depend>nav2_common</depend>
+  <depend>rclpy</depend>
+  <depend>rclcpp</depend>
+  <depend>geometry_msgs</depend>
+  <depend>diagnostic_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>sensor_msgs_py</depend>
+  <depend>std_msgs</depend>
+  <depend>tf2_msgs</depend>
+  <depend>tf2</depend>
+  <depend>tf2_ros</depend>
+  <depend>geographic_msgs</depend>
+  <depend>robot_localization</depend>
+  <depend>nav2_collision_monitor</depend>
+  <depend>nav2_msgs</depend>
+  <depend>nav2_map_server</depend>
+  <depend>nav2_controller</depend>
+  <depend>nav2_planner</depend>
+  <depend>nav2_behaviors</depend>
+  <depend>nav2_bt_navigator</depend>
+  <depend>nav2_waypoint_follower</depend>
+  <depend>nav2_velocity_smoother</depend>
+  <depend>nav2_lifecycle_manager</depend>
+  <depend>pb2025_nav_bringup</depend>
+  <depend>livox_ros_driver2</depend>
+  <depend>point_lio</depend>
+  <depend>loam_interface</depend>
+  <depend>sensor_scan_generation</depend>
+  <depend>terrain_analysis</depend>
+  <depend>terrain_analysis_ext</depend>
+  <depend>pointcloud_to_laserscan</depend>
+  <depend>detour_manager</depend>
+  <depend>manual_path_planner</depend>
+  <depend>pb_nav2_plugins</depend>
+  <depend>pb_omni_pid_pursuit_controller</depend>
+  <depend>um982_nmea_driver</depend>
+
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>python3-pyproj</exec_depend>
+  <exec_depend>python3-serial</exec_depend>
+  <exec_depend>rosbag2_py</exec_depend>
+  <exec_depend>rosidl_runtime_py</exec_depend>
+  <exec_depend>ros2launch</exec_depend>
+  <exec_depend>tf2_tools</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

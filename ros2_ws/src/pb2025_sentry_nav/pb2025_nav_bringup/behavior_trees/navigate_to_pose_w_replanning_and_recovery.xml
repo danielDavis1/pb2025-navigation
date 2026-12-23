@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="3" main_tree_to_execute="MainTree">
+
+  <BehaviorTree ID="MainTree">
+    <!-- RecoveryNode: 必须严格只有 2 个孩子（主逻辑 + 恢复逻辑） -->
+    <RecoveryNode name="NavigateRecovery" number_of_retries="10">
+
+      <!-- GoalUpdater: Decorator，必须严格只有 1 个孩子 -->
+      <GoalUpdater input_goal="{goal}" output_goal="{goal}">
+        <!-- PipelineSequence: 规划(重规划) -> 控制(跟踪) -->
+        <PipelineSequence name="NavigateWithReplanning">
+
+          <!-- 1) 规划：固定频率重规划 -->
+          <RateController hz="1.0">
+            <RecoveryNode name="ComputePathToPoseRecovery" number_of_retries="1">
+              <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+              <ClearEntireCostmap name="ClearGlobalCostmap-Context"
+                                  service_name="global_costmap/clear_entirely_global_costmap"/>
+            </RecoveryNode>
+          </RateController>
+
+          <!-- 2) 控制：只用 MPPI（你 controller_server 里只有 Mppi） -->
+          <RecoveryNode name="FollowPathRecovery" number_of_retries="10">
+            <FollowPath path="{path}" controller_id="Mppi"/>
+
+            <!-- 控制失败后的局部恢复（RecoveryNode 的第二个孩子） -->
+            <Sequence name="LocalRecovery">
+              <ClearEntireCostmap name="ClearLocalCostmap-Context"
+                                  service_name="local_costmap/clear_entirely_local_costmap"/>
+              <Wait wait_duration="1.0"/>
+            </Sequence>
+          </RecoveryNode>
+
+        </PipelineSequence>
+      </GoalUpdater>
+
+      <!-- 总恢复（NavigateRecovery 的第二个孩子） -->
+      <ReactiveFallback name="RecoveryFallback">
+        <GoalUpdated/>
+        <RoundRobin name="RecoveryActions">
+          <Sequence name="ClearingActions">
+            <ClearEntireCostmap name="ClearLocalCostmap-Subtree"
+                                service_name="local_costmap/clear_entirely_local_costmap"/>
+            <ClearEntireCostmap name="ClearGlobalCostmap-Subtree"
+                                service_name="global_costmap/clear_entirely_global_costmap"/>
+            <Wait wait_duration="1.0"/>
+          </Sequence>
+          <BackUp backup_dist="0.5" backup_speed="0.25"/>
+          <Spin spin_dist="1.57"/>
+        </RoundRobin>
+      </ReactiveFallback>
+
+    </RecoveryNode>
+  </BehaviorTree>
+
+</root>

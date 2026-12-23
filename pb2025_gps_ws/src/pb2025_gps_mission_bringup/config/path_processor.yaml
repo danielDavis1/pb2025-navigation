@@ -1,0 +1,36 @@
+path_processor:
+  ros__parameters:
+    raw_path_topic: "/gps_mission/raw_path"
+    active_path_topic: "/gps_mission/active_path"
+    resampled_path_topic: "/gps_follower/resampled_path"
+    input_frame: "map"
+    output_frame: "map"
+
+    validation:
+      min_points: 2
+      min_total_length: 1.0
+      min_segment_length: 0.3
+      max_segment_length: 200.0
+      remove_duplicate_distance: 0.05
+
+    resample:
+      resolution: 0.2
+      keep_original_waypoints: true
+
+    corner_smoothing:
+      enabled: true
+      method: "fillet"
+      radius: 1.2
+      min_turn_angle_deg: 20.0
+      max_turn_angle_deg: 140.0
+      min_segment_length: 2.0
+      arc_resolution: 0.2
+      max_cut_ratio: 0.4
+
+    speed_profile:
+      default_speed: 0.5
+      min_speed: 0.10
+      max_speed: 0.8
+      max_lateral_accel: 0.45
+      end_slowdown_distance: 3.0
+      corner_slowdown_enabled: true

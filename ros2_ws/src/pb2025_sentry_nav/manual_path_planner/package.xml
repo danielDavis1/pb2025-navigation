@@ -1,0 +1,25 @@
+<package format="3">
+  <name>manual_path_planner</name>
+  <version>0.0.1</version>
+  <description>Manual path based GlobalPlanner for Nav2</description>
+
+  <maintainer email="you@example.com">tony</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>nav2_core</depend>
+  <depend>nav2_costmap_2d</depend>
+  <depend>nav2_util</depend>
+  <depend>nav_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>pluginlib</depend>
+  <depend>tf2_ros</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+    <nav2_core plugin="${prefix}/plugin_description.xml"/>
+  </export>
+</package>

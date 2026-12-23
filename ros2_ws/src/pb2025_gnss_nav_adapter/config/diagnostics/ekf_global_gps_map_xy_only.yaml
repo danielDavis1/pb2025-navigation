@@ -1,0 +1,38 @@
+ekf_global:
+  ros__parameters:
+    frequency: 15.0
+    sensor_timeout: 0.3
+    two_d_mode: true
+    transform_timeout: 0.2
+    print_diagnostics: true
+    publish_tf: true
+    publish_acceleration: false
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: map
+
+    # Diagnostic A/B config: GNSS map position only. This removes local
+    # velocity feedback from ekf_global so map->odom drift can be isolated.
+    odom0: /odometry/gps_map
+    odom0_config: [true,  true,  false,
+                   false, false, false,
+                   false, false, false,
+                   false, false, false,
+                   false, false, false]
+    odom0_queue_size: 10
+    odom0_differential: false
+    odom0_relative: false
+    odom0_nodelay: true
+    odom0_pose_rejection_threshold: 1.5
+
+    imu0: /gps/heading_imu
+    imu0_config: [false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  false, false, false]
+    imu0_queue_size: 10
+    imu0_differential: false
+    imu0_relative: false
+    imu0_nodelay: true

@@ -1,0 +1,22 @@
+gps_quality_monitor:
+  ros__parameters:
+    gps_topic: /gps/fix
+    gps_diag_topic: /gps/diag
+    gps_velocity_topic: /gps/vel
+    odom_topic: /odom
+    localization_odom_topic: /aft_mapped_to_init
+    tf_topic: /tf
+    quality_topic: /gps/quality
+    rtk_available_topic: /gps/rtk_available
+    diagnostic_topic: /gps/diagnostic
+    status_text_topic: /gps/status_text
+    output_frame: map
+    base_frame_candidates:
+      - base_link
+      - base_footprint
+      - gimbal_yaw_fake
+    fixed_min_streak: 5
+    max_fix_age_sec: 2.0
+    max_horizontal_stddev_m: 2.5
+    max_vertical_stddev_m: 5.0
+    max_covariance_trace_m2: 25.0

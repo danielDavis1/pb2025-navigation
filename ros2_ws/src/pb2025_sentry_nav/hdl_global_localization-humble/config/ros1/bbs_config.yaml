@@ -1,0 +1,23 @@
+# 先让 BBS 有足够信息匹配到“正确的区域”
+bbs/max_range: 35.0
+
+# 搜索范围先覆盖整张图（你的地图 x/y 极值都接近 160/144）
+bbs/min_tx: -220.0
+bbs/max_tx:  220.0
+bbs/min_ty: -220.0
+bbs/max_ty:  220.0
+bbs/min_theta: -3.15
+bbs/max_theta:  3.15
+
+# 地图栅格：先别裁图
+bbs/map_resolution: 0.5
+bbs/map_width: 1024
+bbs/map_height: 1024
+bbs/map_pyramid_level: 6
+bbs/max_points_per_cell: 5
+
+# 地图/点云切片：先放宽，保证 Query 点数不是 200 级别
+bbs/map_min_z: -2.0
+bbs/map_max_z:  6.0
+bbs/scan_min_z: -2.0
+bbs/scan_max_z:  2.0

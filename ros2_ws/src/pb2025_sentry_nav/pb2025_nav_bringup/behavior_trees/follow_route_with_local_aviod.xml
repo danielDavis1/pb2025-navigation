@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="3" main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+
+    <!-- 顶层恢复：注意 RecoveryNode 必须“刚好 2 个孩子”
+         (1) 主执行分支  (2) 恢复动作分支 -->
+    <RecoveryNode name="NavigateRecovery" number_of_retries="10">
+
+      <!-- (1) 主执行：规划(限频) + 跟随(带 IsPathValid 分支切 controller) -->
+      <PipelineSequence name="NavigateWithReplanning">
+
+        <!-- 规划频率：建议从 1Hz 起步，稳定后再加 -->
+        <RateController hz="1.0">
+          <RecoveryNode name="ComputePathToPose" number_of_retries="1">
+
+            <!-- 主规划逻辑 -->
+            <Sequence name="PlanSequence">
+              <!-- 动态更新 goal：订阅 goal_update，输出到 updated_goal -->
+              <GoalUpdater input_goal="{goal}" output_goal="{updated_goal}"/>
+
+              <!-- 全局规划到 updated_goal -->
+              <ComputePathToPose goal="{updated_goal}"
+                                 path="{path}"
+                                 planner_id="GridBased"/>
+
+              <!-- 截断 path：避免追到“很远”的点导致局部绕行不贴路线 -->
+              <TruncatePath input_path="{path}"
+                            output_path="{truncated_path}"
+                            distance="2.0"/>
+            </Sequence>
+
+            <!-- 规划失败的恢复动作：清全局图 -->
+            <ClearEntireCostmap name="ClearGlobalCostmap-Context"
+                                service_name="global_costmap/clear_entirely_global_costmap"/>
+          </RecoveryNode>
+        </RateController>
+
+        <!-- 跟随：有效走纯循迹；无效走 MPPI 进行局部绕障 -->
+        <RecoveryNode name="FollowPath" number_of_retries="5">
+
+          <KeepRunningUntilFailure>
+
+            <ReactiveFallback name="ControllerSwitch">
+              <!-- 1) path 有效：TrackLine -->
+              <Sequence name="TrackLineIfValid">
+                <!-- IsPathValid: max_cost / unknown 策略都在这里定
+                     server_timeout 单位毫秒。 -->
+                <IsPathValid path="{truncated_path}"
+                             max_cost="253"
+                             consider_unknown_as_obstacle="false"
+                             server_timeout="10"/>
+                <FollowPath path="{truncated_path}" controller_id="TrackLine"/>
+              </Sequence>
+
+              <!-- 2) path 无效：切到 MPPI 做局部绕障 -->
+              <FollowPath path="{truncated_path}" controller_id="MppiAvoid"/>
+
+            </ReactiveFallback>
+
+          </KeepRunningUntilFailure>
+
+          <!-- 跟随失败恢复：清局部图 + 等一下 -->
+          <Sequence name="FollowRecovery">
+            <ClearEntireCostmap name="ClearLocalCostmap-Context"
+                                service_name="local_costmap/clear_entirely_local_costmap"/>
+            <Wait wait_duration="0.5"/>
+          </Sequence>
+
+        </RecoveryNode>
+
+      </PipelineSequence>
+
+      <!-- (2) 顶层恢复动作分支 -->
+      <ReactiveFallback name="RecoveryFallback">
+        <GoalUpdated/>
+        <RoundRobin name="RecoveryActions">
+
+          <Sequence name="ClearingActions">
+            <ClearEntireCostmap name="ClearLocalCostmap-Subtree"
+                                service_name="local_costmap/clear_entirely_local_costmap"/>
+            <ClearEntireCostmap name="ClearGlobalCostmap-Subtree"
+                                service_name="global_costmap/clear_entirely_global_costmap"/>
+            <Wait wait_duration="1.0"/>
+          </Sequence>
+
+          <BackUp backup_dist="0.6" backup_speed="0.25"/>
+        </RoundRobin>
+      </ReactiveFallback>
+
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,21 @@
+# Example only. Set surveyed values before use.
+datum:
+  # Base map for scheme A: factory orthophoto WMS
+  wms_url: "https://example.invalid/wms"
+  wms_layer: "example:site"
+  map_crs: "EPSG:32651"
+  image_crs: "EPSG:32651"
+
+  # Default datum point uses the WMS bounding box center in EPSG:32651.
+  # Replace these with your surveyed reference point when available.
+  latitude: 0.0
+  longitude: 0.0
+  altitude: 0.0
+  yaw_deg: 0.0
+
+  # Keep robot_localization's map origin aligned with the GNSS datum origin.
+  # The WMS layer stays in EPSG:32651 for display, but the RL map frame should
+  # start at the datum origin unless you have a separately calibrated map->GPS fit.
+  map_x: 0.0
+  map_y: 0.0
+  map_yaw_deg: 0.0

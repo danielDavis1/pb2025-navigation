@@ -1,0 +1,21 @@
+std_msgs/Header header
+
+string mission_id
+uint32 path_version
+
+float64 current_s
+float64 total_s
+float64 progress_percent
+
+uint32 current_index
+uint32 target_index
+
+float64 cross_track_error
+float64 signed_cross_track_error
+float64 cross_track_error_abs
+float64 heading_error_deg
+float64 target_distance
+float64 remaining_distance
+
+float64 linear_speed_cmd
+float64 angular_speed_cmd

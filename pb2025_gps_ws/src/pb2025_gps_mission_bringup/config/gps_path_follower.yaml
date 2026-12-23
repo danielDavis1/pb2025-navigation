@@ -1,0 +1,85 @@
+gps_path_follower:
+  ros__parameters:
+    map_frame: "map"
+    base_frame: "base_footprint"
+
+    active_path_topic: "/gps_mission/active_path"
+    mission_state_topic: "/gps_mission/state"
+    odom_topic: "/pb2025_gps/odom_control"
+    heading_topic: "/pb2025_gps/heading_map_imu"
+    localization_ready_topic: "/pb2025_gps/localization_ready"
+
+    cmd_vel_topic: "/pb2025_gps/cmd_vel_raw"
+    progress_topic: "/gps_follower/progress"
+    debug_target_topic: "/gps_follower/debug_target"
+    debug_projection_topic: "/gps_follower/debug_projection"
+    event_topic: "/gps_follower/event"
+
+    control_rate: 20.0
+
+    control_mode: "pure_pursuit"
+
+    speed:
+      default_linear: 0.5
+      min_linear: 0.10
+      max_linear: 0.8
+      reverse_enabled: false
+
+    lookahead:
+      min_distance: 0.6
+      max_distance: 1.8
+      gain: 1.0
+      corner_scale: 0.5
+      end_scale: 0.6
+
+    heading:
+      source: "auto"
+      base_odom_topic: "/odom"
+      odom_twist_threshold: 0.05
+      odom_timeout: 0.8
+
+    start:
+      mode: "from_beginning"
+      max_start_distance: 1.0
+      max_initial_heading_error_deg: 60.0
+      reset_current_s_on_new_path: true
+
+    progress:
+      search_backward_distance: 0.5
+      search_forward_distance: 5.0
+      max_s_jump_per_cycle: 0.8
+      allow_reverse_progress: false
+
+    limits:
+      max_angular_z: 2.0
+      max_angular_accel: 2.0
+      cmd_lowpass_alpha: 0.65
+
+    safety:
+      cross_track_warn_error: 1.0
+      cross_track_slow_error: 1.6
+      cross_track_stop_error: 2.5
+      heading_error_stop_deg: 160.0
+      stop_on_localization_lost: true
+      localization_timeout: 0.8
+      odom_timeout: 0.8
+      heading_timeout: 0.8
+
+    align:
+      enabled: true
+      enter_heading_error_deg: 100.0
+      exit_heading_error_deg: 35.0
+      timeout: 12.0
+      angular_z: 0.45
+
+    goal:
+      xy_tolerance: 0.5
+      s_tolerance: 0.6
+      yaw_tolerance_deg: 30.0
+      stable_time: 0.8
+      end_slowdown_distance: 4.0
+      stop_cmd_duration: 1.0
+
+    debug:
+      publish_debug: true
+      log_throttle_sec: 1.0

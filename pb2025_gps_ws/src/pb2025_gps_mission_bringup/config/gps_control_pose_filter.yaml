@@ -1,0 +1,10 @@
+gps_control_pose_filter:
+  ros__parameters:
+    input_topic: "/odometry/gps_map"
+    output_topic: "/pb2025_gps/odom_control"
+    debug_topic: "/pb2025_gps/pose_filter_debug"
+    position_filter_alpha: 0.65
+    max_position_jump: 0.8
+    max_valid_speed: 4.0
+    max_filter_lag: 0.4
+    reset_on_large_lag: true

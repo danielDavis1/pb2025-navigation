@@ -1,0 +1,9 @@
+localization_guard_gps_only:
+  ros__parameters:
+    odom_topic: "/odometry/gps_map"
+    heading_topic: "/gps/heading_imu"
+    ready_topic: "/pb2025_gps/localization_ready"
+    status_topic: "/pb2025_gps/localization_status"
+    max_odom_age: 0.8
+    max_heading_age: 0.8
+    publish_rate: 5.0

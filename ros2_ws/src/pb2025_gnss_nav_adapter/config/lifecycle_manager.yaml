@@ -1,0 +1,16 @@
+nav_stack_manager:
+  ros__parameters:
+    managed_nodes:
+      - /controller_server
+      - /smoother_server
+      - /planner_server
+      - /behavior_server
+      - /bt_navigator
+      - /waypoint_follower
+      - /velocity_smoother
+      - /collision_monitor
+    wait_service_timeout_sec: 20.0
+    transition_timeout_sec: 8.0
+    retry_period_sec: 1.0
+    settle_period_sec: 0.5
+

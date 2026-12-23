@@ -1,0 +1,11 @@
+smooth_pose_publisher:
+  ros__parameters:
+    map_frame: "map"
+    base_frame: "base_footprint"
+    output_topic: "/pb2025_gps/odom_map_smooth"
+    publish_rate: 50.0
+    tf_timeout: 0.2
+    max_pose_jump: 50.0
+    position_filter_alpha: 0.10
+    yaw_filter_alpha: 0.10
+    max_yaw_step_deg: 12.0

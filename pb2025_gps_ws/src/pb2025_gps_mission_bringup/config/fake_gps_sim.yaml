@@ -1,0 +1,17 @@
+fake_gps_vehicle_sim:
+  ros__parameters:
+    cmd_vel_topic: "/cmd_vel"
+    odom_topic: "/odometry/gps_map"
+    heading_topic: "/gps/heading_imu"
+    heading_deg_topic: "/gps/heading_deg"
+    ready_topic: "/pb2025_gps/localization_ready"
+    frame_id: "map"
+    child_frame_id: "base_footprint"
+    start_x: 0.0
+    start_y: 0.0
+    start_yaw_deg: 0.0
+    update_rate: 50.0
+    publish_heading_deg: true
+    publish_noise: false
+    position_noise_std: 0.0
+    heading_noise_std_deg: 0.0

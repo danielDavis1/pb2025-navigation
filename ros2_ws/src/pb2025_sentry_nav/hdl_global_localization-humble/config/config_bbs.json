@@ -1,0 +1,25 @@
+{
+  "bbs": {
+    "max_range": 30.0,
+
+    "min_tx": -105.0,
+    "max_tx": 175.0,
+    "min_ty": -155.0,
+    "max_ty": 100.0,
+
+    "min_theta": -0.52,
+    "max_theta":  0.52,
+
+    "map_width": 2048,
+    "map_height": 2048,
+    "map_resolution": 0.3,
+    "max_points_per_cell": 5,
+    "map_pyramid_level": 6,
+
+    "map_min_z": -2.0,
+    "map_max_z": 3.0,
+    "scan_min_z": -2.0,
+    "scan_max_z": 2.0
+  }
+}
+

@@ -1,0 +1,58 @@
+{
+  "pb2025_vizanti_defaults_version": 1,
+  "uid": 0,
+  "navbar": [
+    {
+      "type": "settings",
+      "id": "settings_default"
+    },
+    {
+      "type": "rosbridge",
+      "id": "rosbridge_default"
+    },
+    {
+      "type": "grid",
+      "id": "grid_default"
+    },
+    {
+      "type": "tf",
+      "id": "tf_default"
+    },
+    {
+      "type": "satelite",
+      "id": "satelite_pb2025_default"
+    },
+    {
+      "type": "robotmodel",
+      "id": "robotmodel_pb2025_default"
+    }
+  ],
+  "view": {
+    "center": {
+      "x": 74.99451599197928,
+      "y": -17.24305080380291
+    },
+    "scale": 3.0
+  },
+  "settings_default": {
+    "fixed_frame": "map",
+    "background_color": "#273444"
+  },
+  "satelite_pb2025_default": {
+    "topic": "/gps/fix",
+    "server_url": "__PB2025_TILE_PROXY__",
+    "opacity": 0.8,
+    "smoothing": true,
+    "ignore_rotation": true,
+    "did_auto_focus": false
+  },
+  "robotmodel_pb2025_default": {
+    "frame": "base_footprint",
+    "sprite": "4wd",
+    "opacity": 1.0,
+    "length": 0.8,
+    "offset_x": 0.0,
+    "offset_y": 0.0,
+    "offset_yaw": 0.0
+  }
+}

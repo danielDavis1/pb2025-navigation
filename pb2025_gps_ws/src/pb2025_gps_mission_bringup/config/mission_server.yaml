@@ -1,0 +1,15 @@
+mission_server:
+  ros__parameters:
+    mission_dir: "/home/tom/Downloads/pb2025_gps_ws/missions"
+    default_mission_id: "mission_001"
+    vizanti_path_topic: "/vizanti_waypoints_path"
+    raw_path_topic: "/gps_mission/raw_path"
+    state_topic: "/gps_mission/state"
+    localization_ready_topic: "/pb2025_gps/localization_ready"
+    follower_event_topic: "/gps_follower/event"
+    emergency_stop_topic: "/pb2025_gps/emergency_stop"
+    auto_load_vizanti_path: true
+    publish_state_rate: 5.0
+    require_localization_ready_to_start: true
+    require_start_pose_check: true
+    require_initial_heading_check: true

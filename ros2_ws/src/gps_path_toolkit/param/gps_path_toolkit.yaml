@@ -1,0 +1,9 @@
+gps_path_publisher:
+  ros__parameters:
+    map_frame: map
+    preview_topic: /gps_path_preview
+    execution_topic: /vizanti_waypoints_path
+    publish_to_execution_topic: false
+    alignment_json: /home/tom/Downloads/colcon_ws/gps_to_map.json
+    default_input_csv: /home/tom/Downloads/colcon_ws/gps_path_points.csv
+    interpolate_step_m: 0.5

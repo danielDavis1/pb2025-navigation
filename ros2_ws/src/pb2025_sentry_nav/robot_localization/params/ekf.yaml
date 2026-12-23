@@ -1,0 +1,53 @@
+ekf_filter_node:
+  ros__parameters:
+    frequency: 20.0
+    sensor_timeout: 0.2
+    two_d_mode: true
+    transform_timeout: 0.2
+    print_diagnostics: true
+    publish_tf: true
+
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: map
+
+    # 连续里程计（你现有雷达里程计 /odometry）
+    odom0: /odometry
+    odom0_config: [true,  true,  false,
+                   false, false, false,
+                   true,  true,  false,
+                   false, false, true,
+                   false, false, false]
+    odom0_queue_size: 10
+    odom0_differential: false
+    odom0_relative: false
+    odom0_nodelay: true
+
+    # GPS转出来的局部平面 /odometry/gps（绝对 x,y）
+    odom1: /odometry/gps
+    odom1_config: [true,  true,  false,
+                   false, false, false,
+                   false, false, false,
+                   false, false, false,
+                   false, false, false]
+    odom1_queue_size: 10
+    odom1_differential: false
+    odom1_relative: false
+    odom1_nodelay: true
+
+    # GNSS绝对航向（只用 yaw）
+    imu0: /gps/heading_imu
+    imu0_config: [false, false, false,
+                  false, false, true,
+                  false, false, false,
+                  false, false, false,
+                  false, false, false]
+    imu0_queue_size: 10
+    imu0_differential: false
+    imu0_relative: false
+    imu0_nodelay: true
+
+    # “GPS坏掉/跳点”时的门限（先用这组，后面可再调）
+    odom1_pose_rejection_threshold: 5.0
+    imu0_pose_rejection_threshold: 2.5

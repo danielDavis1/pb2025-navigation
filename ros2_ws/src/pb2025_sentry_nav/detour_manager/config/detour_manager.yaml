@@ -1,0 +1,102 @@
+detour_manager:
+  ros__parameters:
+    # -------------------- Params: IO --------------------
+    ref_viz_topic: /vizanti_waypoints_path
+    ref_lib_topic: /traj_preview
+    costmap_topic: /local_costmap/costmap_raw
+
+    follow_path_action: /follow_path
+    compute_path_action: /compute_path_to_pose
+
+    detour_active_topic: /detour_manager/active
+    start_topic: /traj_execute_selected
+    detour_path_viz_topic: /detour_manager/detour_path
+    check_samples_viz_topic: /detour_manager/check_samples_path
+
+    # -------------------- Frames --------------------
+    global_frame: map
+    robot_base_frame: base_footprint
+
+    # -------------------- Planner/controller --------------------
+    planner_id: Detour2D
+    detour_controller_id: FollowPath
+    detour_goal_checker_id: general_goal_checker
+
+    # -------------------- Detection window --------------------
+    check_ahead_start: 1.0          # 从最近点往前检查起点（m）
+    check_ahead_end: 2.0            # 往前检查终点（m）
+    sample_step: 0.3               # 采样步长（m）
+
+    # -------------------- Thresholds --------------------
+    trigger_cost_threshold: 235     # 判定阻塞的cost阈值
+    lethal_cost_threshold: 254      # lethal cost（通常254）
+    clearance_radius: 0.9           # 在采样点附近的判定半径（m）
+
+    # Detour execution blocked check (shorter and less sensitive than main ref path)
+    detour_check_ahead_start_m: 1.8
+    detour_check_ahead_end_m: 3.0
+    detour_check_clearance_radius: 0.30
+    detour_block_hold_count: 16
+    detour_block_min_duration_sec: 2.0
+    detour_block_grace_sec: 0.8
+
+    trigger_hold_count: 8           # 连续判定blocked的次数才触发
+    clear_hold_count: 20            # 连续判定clear的次数才释放/退出
+    trigger_cooldown_sec: 1.0    # 触发冷却时间
+
+    # All-candidate fail backoff
+    failure_backoff_sec: 1.0        # 候选全失败后的退避重试时间
+
+    # Append ref tail
+    append_ref_tail: false          # detour路径后拼接参考线尾巴；开启时必须先转换frame
+
+    # -------------------- Rejoin candidates --------------------
+    rejoin_ahead_dist: 2.0         # 默认回归点距离（m）
+    rejoin_ahead_dist_max: 8.0     # 最大回归点距离（m）
+    rejoin_search_step: 0.6         # 回归点搜索步长（m）
+
+    rejoin_after_block_margin_m: 3.0  # 回归点必须在blocked点之后的距离裕量（m）
+    rejoin_xy_tolerance: 0.60         # 允许回归点xy误差（m）
+    min_remaining_path_for_detour_m: 1.0  # 路径尾段不足该距离时不再触发绕障接管
+
+    # Release check window (用于保护controller的减速/停车逻辑)
+    release_check_ahead_start_m: 1.2
+    release_check_ahead_end_m: 4.0
+
+    # Emergency hold (太近就不要绕，先hold)
+    emergency_stop_dist_m: 0.8
+    emergency_clearance_radius: 0.45
+
+    # Hold retry interval
+    hold_retry_interval_sec: 0.5
+    resume_release_cooldown_sec: 3.0
+
+    # Takeover behavior
+    takeover_cancel_all_goals: true
+
+    # Path sanity check
+    max_path_length_ratio: 4.0      # detour路径长度 / 直线距离 的最大比值
+    min_detour_path_length_m: 2.0   # 过短detour容易立即SUCCEEDED并反复接管，直接拒绝
+    post_release_cooldown_sec: 3.0  # release后冷却，避免立刻再次takeover
+
+    # -------------------- Rejoin goal safety check (local costmap) --------------------
+    rejoin_goal_clearance_radius: 1.2
+    rejoin_goal_cost_threshold: 210
+
+    # -------------------- Self obstacle ignore (rear sector) --------------------
+    ignore_cost_within_robot_radius: 1.2
+    ignore_only_rear_sector: true
+    ignore_rear_sector_deg: 120.0
+
+    # -------------------- Stall protection --------------------
+    detour_stall_timeout_sec: 8.0
+    detour_stall_speed_threshold: 0.02
+    detour_progress_epsilon_m: 0.10
+
+    # -------------------- External control topics --------------------
+    pause_topic: /pause_follow_path
+    resume_topic: /resume_follow_path
+    stop_topic: /stop_follow_path
+
+    # -------------------- Main loop --------------------
+    tick_hz: 20.0

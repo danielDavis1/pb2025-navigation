@@ -1,0 +1,17 @@
+cmd_vel_safety_gate:
+  ros__parameters:
+    input_cmd_vel_topic: "/pb2025_gps/cmd_vel_raw"
+    output_cmd_vel_topic: "/cmd_vel"
+    mission_state_topic: "/gps_mission/state"
+    localization_ready_topic: "/pb2025_gps/localization_ready"
+    emergency_stop_topic: "/pb2025_gps/emergency_stop"
+    status_topic: "/pb2025_gps/cmd_vel_gate_status"
+    publish_rate: 20.0
+    cmd_timeout: 0.3
+    state_timeout: 0.8
+    localization_timeout: 0.8
+    max_linear_x: 2.0
+    max_angular_z: 1.0
+    reverse_enabled: false
+    zero_when_blocked: true
+    zero_repeat_on_blocked: true

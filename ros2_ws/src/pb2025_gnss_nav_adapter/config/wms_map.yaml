@@ -1,0 +1,16 @@
+# Example only. Set surveyed values before use.
+wms_map:
+  url: "https://example.invalid/wms"
+  layer: "example:site"
+  crs: "EPSG:32651"
+  geographic_crs: "CRS:84"
+  bounds:
+    min_x: 0.0
+    min_y: 0.0
+    max_x: 0.0
+    max_y: 0.0
+  geographic_bounds:
+    min_lon: 0.0
+    min_lat: 0.0
+    max_lon: 0.0
+    max_lat: 0.0

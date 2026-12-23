@@ -1,0 +1,10 @@
+<library path="libmanual_path_planner">
+  <class
+    name="manual_path_planner/ManualPathPlanner"
+    type="manual_path_planner::ManualPathPlanner"
+    base_class_type="nav2_core::GlobalPlanner">
+    <description>
+      Global planner that uses manually provided nav_msgs/Path as plan.
+    </description>
+  </class>
+</library>

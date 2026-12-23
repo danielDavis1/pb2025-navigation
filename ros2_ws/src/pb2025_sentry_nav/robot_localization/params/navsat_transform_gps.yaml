@@ -1,0 +1,21 @@
+navsat_transform_node:
+  ros__parameters:
+    frequency: 20.0
+    delay: 0.0
+    magnetic_declination_radians: 0.0
+    yaw_offset: 0.0
+    zero_altitude: true
+
+    # 先不固定 datum，跑通链路再固定（室内外关联时再做）
+    wait_for_datum: false
+
+    # 这两项按常规配置即可
+    use_odometry_yaw: false
+    publish_filtered_gps: false
+
+    # 不让它发布 cartesian TF（我们要 ekf_global 统一发 map->odom）
+    broadcast_cartesian_transform: false
+    broadcast_cartesian_transform_as_parent_frame: false
+
+    transform_timeout: 0.2
+    use_local_cartesian: false

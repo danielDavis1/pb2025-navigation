@@ -1,0 +1,12 @@
+route_task_manager:
+  ros__parameters:
+    mode_topic: /task_manager/mode
+    backend_topic: /task_manager/backend
+    status_topic: /task_manager/status
+    selected_backend: detour
+    selected_mode: manual_route
+    pause_topic: /pause_follow_path
+    resume_topic: /resume_follow_path
+    stop_topic: /stop_follow_path
+    detour_active_topic: /detour_manager/active
+
